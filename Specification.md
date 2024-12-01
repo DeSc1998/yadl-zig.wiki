@@ -1,6 +1,6 @@
 This page is Work in Progress.
 
-# Fundamental Symbols
+# Fundamental Symbols/Parsing Rules
 
 The following Symbols will be defined in a mix of BNF and regex.
 
@@ -56,7 +56,11 @@ LINE_END_COMMENT ::= '//' {CHAR_NO_LINE_END} LINE_END
 INLINE_COMMENT ::= '/*' {CHAR} '*/'
 ```
 
-# Basic Expressions
+> NOTE: A `INLINE_COMMENT` may occur at the places where white-space is.
+
+# Expressions
+
+## Basic
 
 ### Numbers
 
@@ -84,7 +88,29 @@ STRING ::= '\'' {STRING_CHARS} '\'' | '"' {STRING_CHARS} '"'
 BOOL ::= 'true' | 'false'
 ```
 
-# Expressions (Rest)
+## "Complex"
+
+### General Expression
+
+```
+VALUE ::= IDENT | NUMBER | ARRAY | DICT | STRING | BOOL | FUNC | FUNC_CALL | STRUCT_ACCESS
+EXPR ::= VALUE OP EXPR | PAREN_OPEN EXPR PAREN_CLOSE | VALUE
+```
+
+### Structured Access
+
+```
+STRCT ::= IDENT | PAREN_OPEN EXPR PAREN_CLOSE
+STRUCT_ACCESS ::= STRCT BRACK_OPEN EXPR BRACK_CLOSE
+```
+
+### Function call
+
+```
+CALL_ARGS ::= EXPR COMMA CALL_ARGS | EXPR
+CALL_ARGUMENTS ::= CALL_ARGS | empty
+FUNC_CALL ::= EXPR PAREN_OPEN CALL_ARGUMENTS PAREN_CLOSE
+```
 
 ### Array
 
@@ -105,7 +131,7 @@ DICT ::= CURLY_OPEN FULL_ENTRIES CURLY_CLOSE
 
 ### Function
 
-The expressions `EXPR` and `CODE_BLOCK` will be defined later.
+The expression `CODE_BLOCK` will be defined later.
 
 ```
 BODY ::= EXPR | CODE_BLOCK
@@ -114,11 +140,59 @@ ARGUMENTS ::= ARGS | empty
 FUNC ::= PAREN_OPEN ARGUMENTS PAREN_CLOSE FUNC_ARROW BODY
 ```
 
-### Expr
+## Statemants
+
+### General Statement
 
 ```
-VALUE ::= IDENT | ARRAY | DICT | STRING | BOOL | FUNC | FUNC_CALL | STRUCT_ACCESS
-EXPR ::= VALUE OP EXPR | '(' EXPR ')' | VALUE
+STATEMENT_END ::= LINE_END | LINE_END_COMMENT
+STMT ::= ASSIGNMENT | FUNC_CALL | LOOP | IF_BRANCHES | RETURN
+STATEMENT ::= STMT STATEMENT_END
 ```
 
+> NOTE: Work in Progress! Currently thinking about changing `STATEMENT_END` to be\
+> a different symbol like `;` to simplify parsing a little bit if not much.
 
+### Code block
+
+```
+CODE_BLOCK ::= CURLY_OPEN {STATEMENT} CURLY_CLOSE
+```
+
+### Condition
+
+```
+CONDITION ::= PAREN_OPEN EXPR PAREN_CLOSE
+```
+
+### Assignment
+
+```
+ASSIGNMENT ::= IDENT ASSIGN EXPR
+```
+
+### Loops
+
+```
+WHILE_LOOP ::= 'while' CONDITION CODE_BLOCK
+LOOP ::= WHILE_LOOP
+```
+
+### If-branches
+
+```
+INITIAL_BRANCH ::= 'if' CONDITION CODE_BLOCK
+MIDDLE_BRANCH ::= 'elif' CONDITION CODE_BLOCK
+CLOSING_BRANCH ::= 'else' CODE_BLOCK | empty
+IF_BRANCHES ::= INITIAL_BRANCH {MIDDLE_BRANCH} CLOSING_BRANCH
+```
+
+### Return
+
+```
+RETURN ::= 'return' EXPR
+```
+
+# Behavior
+
+> TODO: Specify 
