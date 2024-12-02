@@ -70,18 +70,19 @@ Assume the same structure for the other basis but with
 
 ```
 OPT_UNDERSCORE ::= '_' | empty
-NUMBER ::= DIGIT {OPT_UNDERSCORE DIGIT}
-        | '.' DIGIT {OPT_UNDERSCORE DIGIT}
-        | DIGIT {OPT_UNDERSCORE DIGIT} '.' DIGIT {OPT_UNDERSCORE DIGIT}
+DIGITS ::= DIGIT {OPT_UNDERSCORE DIGIT}
+NUMBER ::= DIGITS | '.' DIGITS | DIGITS '.' DIGITS
 ```
 
 ### Strings
 
-Let `STRING_CHARS` be any readable character and any white-space character.
+Let `STRING_CHAR` be any readable character and any white-space character.
 
 ```
-STRING ::= '\'' {STRING_CHARS} '\'' | '"' {STRING_CHARS} '"'
+FORMAT_PREFIX ::= 'f' | empty
+STRING ::= FORMAT_PREFIX '\'' {STRING_CHAR} '\'' | '"' {STRING_CHAR} '"'
 ```
+
 ### Booleans
 
 ```
