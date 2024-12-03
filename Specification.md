@@ -240,3 +240,20 @@ If a function is present it is returned.
 If no function is present in the current lookup table then the identifier is looked up in
 the parent lookup table if present.
 
+### Operator Precedence
+
+The strength of the binding of the operators.
+
+The following list defines the precedence. If an entry is higher on the list it has
+higher precedence:
+
+1. `^`
+2. `-` (in unary context)
+3. `*`, `/`, `%`
+4. `-`, `+` (in binary context)
+5. `not`
+6. `and`
+7. `or`
+8. `<`, `<=`, `>`, `>=`, `==`, `!=`
+
+
