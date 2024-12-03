@@ -259,6 +259,28 @@ If a expression enclosed in `()` is hit that expression is parsed with default p
 > NOTE: for the simplest parsing methode to handle this which I currently know check out
 > [pratt parsing](https://duckduckgo.com/?q=pratt+parsing).
 
+Here is what pratt parsing looks like in the old scala implementation before in was
+removed. In scala the library [FastParse](https://github.com/com-lihaoyi/fastparse)
+was used to handle the parsing aspect.
+
+```scala
+def binaryOpExpression[$: P](idParser: => P[Expression], prec: Int): P[Expression] =
+  def precedenceFilter(op: Operator): Boolean =
+    val op_prec = precedenceOf(op)
+    op_prec > prec || op_prec == prec && op == ArithmaticOp(ArithmaticOps.Expo)
+
+  def expr(op: Operator): P[(Operator, Expression)] =
+    (wsAndNewline ~ expression(idParser, precedenceOf(op))).map((e) => (op, e))
+
+  (valueP(idParser) ~/ (wsAndNewline ~ binaryOperator
+    .filter(precedenceFilter)
+    .flatMap(expr)).rep).map((l, rest) =>
+    rest.foldLeft(l)((acc, v: (Operator, Expression)) =>
+      BinaryOp(acc, v._1, v._2)
+    )
+  )
+```
+
 ## Operator Associativity
 
 All binary operators are left associative with `^` being the only that is right associative.
