@@ -240,7 +240,7 @@ If a function is present it is returned.
 If no function is present in the current lookup table then the identifier is looked up in
 the parent lookup table if present.
 
-### Operator Precedence
+## Operator Precedence
 
 The strength of the binding of the operators.
 
@@ -256,7 +256,7 @@ higher precedence:
 7. `and`
 8. `or`
 
-### Operator Associativity
+## Operator Associativity
 
 All binary operators are left associative with `^` being the only that is right associative.
 
