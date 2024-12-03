@@ -186,3 +186,57 @@ Return = "return" Expr
 # Behavior
 
 > TODO: Specify 
+
+## Execution
+
+Each statement is executed sequentially in the order they are written in the source file.
+
+Example:
+
+```js
+/*1:*/ tmp = 10
+/*2:*/ x = 5 + tmp
+/*3:*/ tmp = 20
+/*4:*/ y = 10 + tmp
+/*5:*/ print(x, y) // output: 15 30
+```
+
+Line 1 is executed first then line 2 and so on.
+
+In case of a function call the code block of the function is executed the same way.
+Once the called function returned or finished execution the program continues after
+the place of the function call.
+
+## Scoping
+
+Variables and functions are stored seperatly in a lookup table (e.g. two Hashtables).
+
+### Function calls
+
+At the place of invokation a new lookup table is created for the called function with
+the call arguments as initial entries and the current lookup table as a parent.
+
+### Identifier lookup
+
+#### Variables
+
+In case of a variable lookup it is check in the current lookup table. \
+If a value is present it is returned.
+
+If no value is present in the current lookup table then the identifier is looked up in
+the parent lookup table if present.
+
+If in the parent is no value either then a function look up is performed.
+
+> NOTE: it may be useful to only perform a function look up in the current
+> lookup table to avoid unnecessary function lookups in parent tables since
+> that lookup is done recursivly.
+
+#### Functions
+
+In case of a function lookup it is check in the current lookup table. \
+If a function is present it is returned.
+
+If no function is present in the current lookup table then the identifier is looked up in
+the parent lookup table if present.
+
