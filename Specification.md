@@ -22,7 +22,7 @@ Bin = BIT
 
 ```abnf
 Initial-Ident-Char = ALPHA
-Ident-Char = Initial-Ident-Char | Digit | "_"
+Ident-Char = Initial-Ident-Char / Digit / "_"
 Ident = Initial-Ident-Char {Ident-Char}
 ```
 
