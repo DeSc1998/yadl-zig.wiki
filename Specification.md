@@ -37,9 +37,6 @@ Op = Arith-op / Cmp-op / Bool-op
 ### Miscellaneous
 
 ```abnf
-Comma = ","
-Colon = ":"
-Assign = "="
 Line-End-Comment = "//" {VCHAR / WSP} CRLF
 Inline-Comment = "/*" {VCHAR / WSP / CRLF} "*/"
 ```
