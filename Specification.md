@@ -2,7 +2,7 @@ This page is Work in Progress.
 
 # Parsing Rules
 
-The following Symbols will be defined in a mix of BNF and regex.
+The following Symbols will be defined as augmented BNF grammar rules.
 
 > NOTE: handling of white-space characters is left out to make the expressions more readable.\
 > Handle white-space accordingly.
@@ -11,54 +11,41 @@ The following Symbols will be defined in a mix of BNF and regex.
 
 ### Digits
 
-```
-DIGIT ::= [0-9]
-HEX ::= [0-9A-Fa-f]
-OCT ::= [0-7]
-BIN ::= '0' | '1'
-```
-
-### Identifiers (`IDENT`)
-
-```
-INITIAL_IDENT_CHAR ::= [a-zA-Z]
-IDENT_CHAR ::= INITIAL_IDENT_CHAR | DIGIT | '_'
-IDENT ::= INITIAL_IDENT_CHAR {IDENT_CHAR}
+```abnf
+Digit = DIGIT
+Hex = HEXDIG
+Oct = %x30-37 ; Digit without 8 and 9
+Bin = BIT
 ```
 
-### Parenthesis
+### Identifiers
 
+```abnf
+Initial-Ident-Char = ALPHA
+Ident-Char = Initial-Ident-Char | Digit | "_"
+Ident = Initial-Ident-Char {Ident-Char}
 ```
-PAREN_OPEN ::= '('
-PAREN_CLOSE ::= ')'
-CURLY_OPEN ::= '{'
-CURLY_CLOSE ::= '}'
-BRACK_OPEN ::= '['
-BRACK_CLOSE ::= ']'
-```
-### Operators (`OP`, `FUNC_ARROW`)
 
-```
-ARITH_OP ::= '+' | '-' | '*' | '^' | '/' | '%'
-CMP_OP ::= '<' | '>' | '<=' | '>=' | '==' | '!='
-BOOL_OP ::= 'and' | 'or' | 'not'
-OP ::= ARITH_OP | CMP_OP | BOOL_OP
-FUNC_ARROW ::= '=>'
+### Operators
+
+```abnf
+Arith-op = "+" / "-" / "*" / "^" / "/" / "%"
+Cmp-op = "<" / ">" / "<=" / ">=" / "==" / "!="
+Bool-op = "and" / "or" / "not"
+Op = Arith-op / Cmp-op / Bool-op
+Func-Arrow = "=>"
 ```
 ### Miscellaneous
 
-Let `CHAR` be any character. \
-Let `CHAR_NO_LINE_END` be any character excluding line ending.
-
-```
-COMMA ::= ','
-COLON ::= ':'
-ASSIGN ::= '='
-LINE_END_COMMENT ::= '//' {CHAR_NO_LINE_END} LINE_END
-INLINE_COMMENT ::= '/*' {CHAR} '*/'
+```abnf
+Comma = ","
+Colon = ":"
+Assign = "="
+Line-End-Comment = "//" {VCHAR / WSP} CRLF
+Inline-Comment = "/*" {VCHAR / WSP / CRLF} "*/"
 ```
 
-> NOTE: A `INLINE_COMMENT` may occur at the places where white-space is.
+> NOTE: A `Inline_Comment` may occur at the places where white-space is.
 
 ## Expressions
 
