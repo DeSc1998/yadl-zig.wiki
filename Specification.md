@@ -256,4 +256,7 @@ higher precedence:
 7. `and`
 8. `or`
 
+### Operator Associativity
+
+All binary operators are left associative with `^` being the only that is right associative.
 
