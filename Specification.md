@@ -52,10 +52,6 @@ Inline-Comment = "/*" {VCHAR / WSP / CRLF} "*/"
 
 #### Numbers
 
-I define the numbers only for the decimal system here. \
-Assume the same structure for the other basis but with
-`0b` (binary), `0o` (octal), and `0x` (hexadecimal) prefixes.
-
 ```abnf
 Dec-Digits = Digit {[ "_" ] Digit}
 Hex-Digits = Hex {[ "_" ] Hex}
