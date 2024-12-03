@@ -62,9 +62,9 @@ Hex-Digits = Hex {[ "_" ] Hex}
 Oct-Digits = Oct {[ "_" ] Oct}
 Bin-Digits = Bin {[ "_" ] Bin}
 Number = Dec-Digits / "." Dec-Digits / Dec-Digits "." Dec-Digits
-Number /= Hex-Digits / "." Hex-Digits / Hex-Digits "." Hex-Digits
-Number /= Oct-Digits / "." Oct-Digits / Oct-Digits "." Oct-Digits
-Number /= Bin-Digits / "." Bin-Digits / Bin-Digits "." Bin-Digits
+Number /= "0x" (Hex-Digits / "." Hex-Digits / Hex-Digits "." Hex-Digits)
+Number /= "0o" (Oct-Digits / "." Oct-Digits / Oct-Digits "." Oct-Digits)
+Number /= "0b" (Bin-Digits / "." Bin-Digits / Bin-Digits "." Bin-Digits)
 ```
 
 #### Strings
