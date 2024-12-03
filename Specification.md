@@ -33,7 +33,6 @@ Arith-op = "+" / "-" / "*" / "^" / "/" / "%"
 Cmp-op = "<" / ">" / "<=" / ">=" / "==" / "!="
 Bool-op = "and" / "or" / "not"
 Op = Arith-op / Cmp-op / Bool-op
-Func-Arrow = "=>"
 ```
 ### Miscellaneous
 
@@ -85,7 +84,7 @@ Bool = "true" / "false"
 #### General Expression
 
 ```abnf
-Value = Ident / Number / Array / Dict / String / Bool / Func / Func_call / Struct_access
+Value = Ident / Number / Array / Dict / String / Bool / Func / Func-call / Struct-access
 Expr = Value Op Expr / "(" Expr ")" / Value
 ```
 
@@ -93,14 +92,14 @@ Expr = Value Op Expr / "(" Expr ")" / Value
 
 ```abnf
 Strct = Ident / "(" Expr ")"
-Struct_access = Strct "[" Expr "]"
+Struct-access = Strct "[" Expr "]"
 ```
 
 #### Function call
 
 ```abnf
-Call_args = Expr {"," Expr}
-Func_call = Expr "(" [call_arguments] ")"
+Call-args = Expr {"," Expr}
+Func-call = Expr "(" [call-args] ")"
 ```
 
 > TODO: should optional arguments be allowed at any position? If so would that be confusing?
@@ -125,13 +124,13 @@ Dict = "{" [Entries] "}"
 The expression `CODE_BLOCK` will be defined later.
 
 ```abnf
-Body = Expr / Code_block
+Body = Expr / Code-block
 Args = Ident {"," Ident}
-Optinal_args = Ident "=" Expr {"," Ident "=" Expr}
-Var_args = Ident "..."
-Arguments =  Args ["," Optinal_args] ["," Var_args]
-Arguments /= Optinal_args ["," Var_args]
-Arguments /= Var_args
+Optinal-args = Ident "=" Expr {"," Ident "=" Expr}
+Var-args = Ident "..."
+Arguments =  Args ["," Optinal-args] ["," Var-args]
+Arguments /= Optinal-args ["," Var-args]
+Arguments /= Var-args
 Func = "(" [Arguments] ")" "=>" Body
 ```
 
@@ -140,9 +139,9 @@ Func = "(" [Arguments] ")" "=>" Body
 ### General Statement
 
 ```abnf
-Statement_end = CRLF / Line_End_Comment
-Stmt = Assignment / Func_call / Loop / If_branches / Return
-Statement = Stmt Statement_end
+Statement-end = CRLF / Line-End-Comment
+Stmt = Assignment / Func-call / Loop / If-branches / Return
+Statement = Stmt Statement-end
 ```
 
 > NOTE: Work in Progress! Currently thinking about changing `STATEMENT_END` to be\
@@ -151,7 +150,7 @@ Statement = Stmt Statement_end
 ### Code block
 
 ```abnf
-Code_block = "{" {Statement} "}"
+Code-block = "{" {Statement} "}"
 ```
 
 ### Condition
@@ -169,17 +168,17 @@ Assignment = Ident "=" Expr
 ### Loops
 
 ```abnf
-While_loop = "while" Condition Code_block
-Loop = While_loop
+While-loop = "while" Condition Code-block
+Loop = While-loop
 ```
 
 ### If-branches
 
 ```abnf
-Initial_branch = "if" Condition Code_block
-Middle_branch = "elif" Condition Code_block
-Closing_branch = "else" Code_block
-If_branches = initial_branch {middle_branch} [closing_branch]
+Initial-branch = "if" Condition Code-block
+Middle-branch = "elif" Condition Code-block
+Closing-branch = "else" Code-block
+If-branches = Initial-branch {Middle-branch} [Closing-branch]
 ```
 
 ### Return
