@@ -57,95 +57,92 @@ I define the numbers only for the decimal system here. \
 Assume the same structure for the other basis but with
 `0b` (binary), `0o` (octal), and `0x` (hexadecimal) prefixes.
 
-```
-OPT_UNDERSCORE ::= '_' | empty
-DIGITS ::= DIGIT {OPT_UNDERSCORE DIGIT}
-NUMBER ::= DIGITS | '.' DIGITS | DIGITS '.' DIGITS
+```abnf
+Dec-Digits = Digit {[ "_" ] Digit}
+Hex-Digits = Hex {[ "_" ] Hex}
+Oct-Digits = Oct {[ "_" ] Oct}
+Bin-Digits = Bin {[ "_" ] Bin}
+Number = Dec-Digits / "." Dec-Digits / Dec-Digits "." Dec-Digits
+Number /= Hex-Digits / "." Hex-Digits / Hex-Digits "." Hex-Digits
+Number /= Oct-Digits / "." Oct-Digits / Oct-Digits "." Oct-Digits
+Number /= Bin-Digits / "." Bin-Digits / Bin-Digits "." Bin-Digits
 ```
 
 #### Strings
 
-Let `STRING_CHAR` be any readable character and any white-space character.
-
-```
-FORMAT_PREFIX ::= 'f' | empty
-STRING ::= FORMAT_PREFIX '\'' {STRING_CHAR} '\'' | '"' {STRING_CHAR} '"'
+```abnf
+String = [ "f" ] "'" {VCHAR / WSP} "'" / DQUOTE {VCHAR / WSP} DQUOTE
 ```
 
 #### Booleans
 
-```
-BOOL ::= 'true' | 'false'
+```abnf
+Bool = "true" / "false"
 ```
 
 ### "Complex"
 
 #### General Expression
 
-```
-VALUE ::= IDENT | NUMBER | ARRAY | DICT | STRING | BOOL | FUNC | FUNC_CALL | STRUCT_ACCESS
-EXPR ::= VALUE OP EXPR | PAREN_OPEN EXPR PAREN_CLOSE | VALUE
+```abnf
+Value = Ident / Number / Array / Dict / String / Bool / Func / Func_call / Struct_access
+Expr = Value Op Expr / "(" Expr ")" / Value
 ```
 
 #### Structured Access
 
-```
-STRCT ::= IDENT | PAREN_OPEN EXPR PAREN_CLOSE
-STRUCT_ACCESS ::= STRCT BRACK_OPEN EXPR BRACK_CLOSE
+```abnf
+Strct = Ident / "(" Expr ")"
+Struct_access = Strct "[" Expr "]"
 ```
 
 #### Function call
 
-```
-CALL_ARGS ::= EXPR COMMA CALL_ARGS | EXPR
-CALL_ARGUMENTS ::= CALL_ARGS | empty
-FUNC_CALL ::= EXPR PAREN_OPEN CALL_ARGUMENTS PAREN_CLOSE
+```abnf
+Call_args = Expr {"," Expr}
+Func_call = Expr "(" [call_arguments] ")"
 ```
 
 > TODO: should optional arguments be allowed at any position? If so would that be confusing?
 
 #### Array
 
-```
-ENTRIES ::= EXPR COMMA ENTRIES | EXPR
-FULL_ENTRIES ::= ENTRIES | empty
-ARRAY ::= BRACK_OPEN FULL_ENTRIES BRACK_CLOSE
+```abnf
+Entries = Expr {"," Expr}
+Array = "[" {Entries} "]"
 ```
 
 #### Dictionary
 
-```
-ENTRY ::= EXPR COLON EXPR
-ENTRIES ::= ENTRY COMMA ENTRIES | ENTRY
-FULL_ENTRIES ::= ENTRIES | empty
-DICT ::= CURLY_OPEN FULL_ENTRIES CURLY_CLOSE
+```abnf
+Entry = Expr ":" Expr
+Entries = Entry {"," Entry}
+Dict = "{" [Entries] "}"
 ```
 
 #### Function
 
 The expression `CODE_BLOCK` will be defined later.
 
-```
-BODY ::= EXPR | CODE_BLOCK
-ARGS ::= IDENT COMMA ARGS | IDENT
-OPTINAL_ARGS ::= IDENT ASSIGN EXPR COMMA OPTINAL_ARGS | IDENT ASSIGN EXPR
-VAR_ARGS ::= IDENT '...'
-ARGUMENTS ::= ARGS | OPTINAL_ARGS | VAR_ARGS
-        | ARGS COMMA OPTINAL_ARGS
-        | OPTINAL_ARGS COMMA VAR_ARGS
-        | ARGS COMMA OPTINAL_ARGS COMMA VAR_ARGS
-        | empty
-FUNC ::= PAREN_OPEN ARGUMENTS PAREN_CLOSE FUNC_ARROW BODY
+```abnf
+Body = Expr / Code_block
+Args = Ident {"," Ident}
+Optinal_args = Ident "=" Expr {"," Ident "=" Expr}
+Var_args = Ident "..."
+Arguments =  Args ["," Optinal_args] ["," Var_args]
+Arguments /= Optinal_args ["," Var_args]
+Arguments /= Var_args
+Func = "(" [Arguments] ")" "=>" Body
 ```
 
 ## Statemants
 
 ### General Statement
 
-```
-STATEMENT_END ::= LINE_END | LINE_END_COMMENT
-STMT ::= ASSIGNMENT | FUNC_CALL | LOOP | IF_BRANCHES | RETURN
-STATEMENT ::= STMT STATEMENT_END
+```abnf
+Statement_end = CRLF / Line_End_Comment
+Stmt = Assignment / Func_call / Loop / If_branches / Return
+Statement = Stmt Statement_end
 ```
 
 > NOTE: Work in Progress! Currently thinking about changing `STATEMENT_END` to be\
@@ -153,42 +150,42 @@ STATEMENT ::= STMT STATEMENT_END
 
 ### Code block
 
-```
-CODE_BLOCK ::= CURLY_OPEN {STATEMENT} CURLY_CLOSE
+```abnf
+Code_block = "{" {Statement} "}"
 ```
 
 ### Condition
 
-```
-CONDITION ::= PAREN_OPEN EXPR PAREN_CLOSE
+```abnf
+Condition = "(" Expr ")"
 ```
 
 ### Assignment
 
-```
-ASSIGNMENT ::= IDENT ASSIGN EXPR
+```abnf
+Assignment = Ident "=" Expr
 ```
 
 ### Loops
 
-```
-WHILE_LOOP ::= 'while' CONDITION CODE_BLOCK
-LOOP ::= WHILE_LOOP
+```abnf
+While_loop = "while" Condition Code_block
+Loop = While_loop
 ```
 
 ### If-branches
 
-```
-INITIAL_BRANCH ::= 'if' CONDITION CODE_BLOCK
-MIDDLE_BRANCH ::= 'elif' CONDITION CODE_BLOCK
-CLOSING_BRANCH ::= 'else' CODE_BLOCK | empty
-IF_BRANCHES ::= INITIAL_BRANCH {MIDDLE_BRANCH} CLOSING_BRANCH
+```abnf
+Initial_branch = "if" Condition Code_block
+Middle_branch = "elif" Condition Code_block
+Closing_branch = "else" Code_block
+If_branches = initial_branch {middle_branch} [closing_branch]
 ```
 
 ### Return
 
-```
-RETURN ::= 'return' EXPR
+```abnf
+Return = "return" Expr
 ```
 
 # Behavior
