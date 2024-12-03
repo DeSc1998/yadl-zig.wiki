@@ -251,9 +251,9 @@ higher precedence:
 2. `-` (in unary context)
 3. `*`, `/`, `%`
 4. `-`, `+` (in binary context)
-5. `not`
-6. `and`
-7. `or`
-8. `<`, `<=`, `>`, `>=`, `==`, `!=`
+5. `<`, `<=`, `>`, `>=`, `==`, `!=`
+6. `not`
+7. `and`
+8. `or`
 
 
