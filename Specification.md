@@ -255,6 +255,12 @@ higher precedence:
 6. `not`
 7. `and`
 8. `or`
+9. default
+
+If a expression enclosed in `()` is hit that expression is parsed with default precedence.
+
+> NOTE: for the simplest parsing methode to handle this which I currently know check out
+> [pratt parsing](https://duckduckgo.com/?q=pratt+parsing).
 
 ## Operator Associativity
 
