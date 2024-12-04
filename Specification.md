@@ -22,23 +22,23 @@ Bin = BIT
 
 ```abnf
 Initial-Ident-Char = ALPHA
-Ident-Char = Initial-Ident-Char / Digit / "_"
+Ident-Char = Initial-Ident-Char / Digit / %s"_"
 Ident = Initial-Ident-Char {Ident-Char}
 ```
 
 ### Operators
 
 ```abnf
-Arith-op = "+" / "-" / "*" / "^" / "/" / "%"
-Cmp-op = "<" / ">" / "<=" / ">=" / "==" / "!="
-Bool-op = "and" / "or" / "not"
+Arith-op = %s"+" / %s"-" / %s"*" / %s"^" / %s"/" / %s"%"
+Cmp-op = %s"<" / %s">" / %s"<=" / %s">=" / %s"==" / %s"!="
+Bool-op = %s"and" / %s"or" / %s"not"
 Op = Arith-op / Cmp-op / Bool-op
 ```
 ### Miscellaneous
 
 ```abnf
-Line-End-Comment = "//" {VCHAR / WSP} CRLF
-Inline-Comment = "/*" {VCHAR / WSP / CRLF} "*/"
+Line-End-Comment = %s"//" {VCHAR / WSP} CRLF
+Inline-Comment = %s"/*" {VCHAR / WSP / CRLF} %s"*/"
 ```
 
 > NOTE: A `Inline_Comment` may occur at the places where white-space is.
@@ -50,26 +50,26 @@ Inline-Comment = "/*" {VCHAR / WSP / CRLF} "*/"
 #### Numbers
 
 ```abnf
-Dec-Digits = Digit {[ "_" ] Digit}
-Hex-Digits = Hex {[ "_" ] Hex}
-Oct-Digits = Oct {[ "_" ] Oct}
-Bin-Digits = Bin {[ "_" ] Bin}
-Number = Dec-Digits / "." Dec-Digits / Dec-Digits "." Dec-Digits
-Number /= "0x" (Hex-Digits / "." Hex-Digits / Hex-Digits "." Hex-Digits)
-Number /= "0o" (Oct-Digits / "." Oct-Digits / Oct-Digits "." Oct-Digits)
-Number /= "0b" (Bin-Digits / "." Bin-Digits / Bin-Digits "." Bin-Digits)
+Dec-Digits = Digit {[ %s"_" ] Digit}
+Hex-Digits = Hex {[ %s"_" ] Hex}
+Oct-Digits = Oct {[ %s"_" ] Oct}
+Bin-Digits = Bin {[ %s"_" ] Bin}
+Number = Dec-Digits / %s"." Dec-Digits / Dec-Digits %s"." Dec-Digits
+Number /= %s"0x" (Hex-Digits / %s"." Hex-Digits / Hex-Digits %s"." Hex-Digits)
+Number /= %s"0o" (Oct-Digits / %s"." Oct-Digits / Oct-Digits %s"." Oct-Digits)
+Number /= %s"0b" (Bin-Digits / %s"." Bin-Digits / Bin-Digits %s"." Bin-Digits)
 ```
 
 #### Strings
 
 ```abnf
-String = [ "f" ] "'" {VCHAR / WSP} "'" / DQUOTE {VCHAR / WSP} DQUOTE
+String = [ %s"f" ] %s"'" {VCHAR / WSP} %s"'" / DQUOTE {VCHAR / WSP} DQUOTE
 ```
 
 #### Booleans
 
 ```abnf
-Bool = "true" / "false"
+Bool = %s"true" / %s"false"
 ```
 
 ### "Complex"
@@ -78,21 +78,21 @@ Bool = "true" / "false"
 
 ```abnf
 Value = Ident / Number / Array / Dict / String / Bool / Func / Func-call / Struct-access
-Expr = Value Op Expr / "(" Expr ")" / Value
+Expr = Value Op Expr / %s"(" Expr %s")" / Value
 ```
 
 #### Structured Access
 
 ```abnf
-Strct = Ident / "(" Expr ")"
-Struct-access = Strct "[" Expr "]"
+Strct = Ident / %s"(" Expr %s")"
+Struct-access = Strct %s"[" Expr %s"]"
 ```
 
 #### Function call
 
 ```abnf
-Call-args = Expr {"," Expr}
-Func-call = Expr "(" [call-args] ")"
+Call-args = Expr {%s"," Expr}
+Func-call = Expr %s"(" [call-args] %s")"
 ```
 
 > TODO: should optional arguments be allowed at any position? If so would that be confusing?
@@ -100,16 +100,16 @@ Func-call = Expr "(" [call-args] ")"
 #### Array
 
 ```abnf
-Entries = Expr {"," Expr}
-Array = "[" {Entries} "]"
+Entries = Expr {%s"," Expr}
+Array = %s"[" {Entries} %s"]"
 ```
 
 #### Dictionary
 
 ```abnf
-Entry = Expr ":" Expr
-Entries = Entry {"," Entry}
-Dict = "{" [Entries] "}"
+Entry = Expr %s":" Expr
+Entries = Entry {%s"," Entry}
+Dict = %s"{" [Entries] %s"}"
 ```
 
 #### Function
@@ -118,13 +118,13 @@ The expression `CODE_BLOCK` will be defined later.
 
 ```abnf
 Body = Expr / Code-block
-Args = Ident {"," Ident}
-Optinal-args = Ident "=" Expr {"," Ident "=" Expr}
+Args = Ident {%s"," Ident}
+Optinal-args = Ident %s"=" Expr {%s"," Ident %s"=" Expr}
 Var-args = Ident "..."
-Arguments =  Args ["," Optinal-args] ["," Var-args]
-Arguments /= Optinal-args ["," Var-args]
+Arguments =  Args [%s"," Optinal-args] [%s"," Var-args]
+Arguments /= Optinal-args [%s"," Var-args]
 Arguments /= Var-args
-Func = "(" [Arguments] ")" "=>" Body
+Func = %s"(" [Arguments] %s")" %s"=>" Body
 ```
 
 ## Statemants
@@ -143,41 +143,41 @@ Statement = Stmt Statement-end
 ### Code block
 
 ```abnf
-Code-block = "{" {Statement} "}"
+Code-block = %s"{" {Statement} %s"}"
 ```
 
 ### Condition
 
 ```abnf
-Condition = "(" Expr ")"
+Condition = %s"(" Expr %s")"
 ```
 
 ### Assignment
 
 ```abnf
-Assignment = Ident "=" Expr
+Assignment = Ident %s"=" Expr
 ```
 
 ### Loops
 
 ```abnf
-While-loop = "while" Condition Code-block
+While-loop = %s"while" Condition Code-block
 Loop = While-loop
 ```
 
 ### If-branches
 
 ```abnf
-Initial-branch = "if" Condition Code-block
-Middle-branch = "elif" Condition Code-block
-Closing-branch = "else" Code-block
+Initial-branch = %s"if" Condition Code-block
+Middle-branch = %s"elif" Condition Code-block
+Closing-branch = %s"else" Code-block
 If-branches = Initial-branch {Middle-branch} [Closing-branch]
 ```
 
 ### Return
 
 ```abnf
-Return = "return" Expr
+Return = %s"return" Expr
 ```
 
 # Behavior
