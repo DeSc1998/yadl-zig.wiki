@@ -1,0 +1,28 @@
+
+> NOTE: Work in progress
+
+# Methodes
+
+By default if a methode expects an iterator as a argument it will try to convert any non iterator construct into an iterator.
+
+If that fails the program crashes.
+
+## Filter
+
+```
+filter(it: iterator, predicate: fn(obj) -> bool) -> iterator
+```
+
+### Returns
+
+An iterator for which all elements satisfy `predicate` in the order in which they are encountered in `it`.
+
+## Map
+
+```
+map(it: iterator, mapper: fn(obj) -> obj) -> iterator
+```
+
+### Returns
+
+An iterator with all elements mapped by `mapper` in the order of `it`.
