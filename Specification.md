@@ -2,7 +2,7 @@ This page is Work in Progress.
 
 # Parsing Rules
 
-The following Symbols will be defined as augmented BNF grammar rules.
+The following Symbols will be defined as [augmented BNF](https://en.wikipedia.org/wiki/Augmented_Backus%E2%80%93Naur_form) grammar rules.
 
 > NOTE: handling of white-space characters is left out to make the expressions more readable.\
 > Handle white-space accordingly.
