@@ -182,8 +182,6 @@ Return = "return" Expr
 
 # Behavior
 
-> TODO: Specify 
-
 ## Execution
 
 Each statement is executed sequentially in the order they are written in the source file.
