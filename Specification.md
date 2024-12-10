@@ -211,6 +211,20 @@ Variables and functions are stored seperatly in a lookup table (e.g. two Hashtab
 At the place of invokation a new lookup table is created for the called function with
 the call arguments as initial entries and the current lookup table as a parent.
 
+#### Variadic Arguments
+
+Any additional argument which can not fit in the non-optional arguments will be put in
+the variadic argument pack if defined by the function. \
+These arguments are collected in an array.
+
+Example:
+
+```js
+f = (x, xs...) => print(x, xs)
+
+f(1, 2, 3, 4, 5) // output: 1 [2, 3, 4, 5]
+```
+
 ### Identifier lookup
 
 #### Variables
