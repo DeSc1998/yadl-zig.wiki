@@ -26,3 +26,31 @@ map(it: iterator, mapper: fn(obj) -> obj) -> iterator
 ### Returns
 
 An iterator with all elements mapped by `mapper` in the order of `it`.
+
+## Load
+
+```
+load(file_path: string, file_format: string) -> Data
+```
+
+### Supported formats
+
+#### Json
+
+Returns a Dictionary with the same structure as the data that is read.
+
+> TODO: returning of an iterator with key-value pairs 
+
+#### CSV (Comma Seperated Values)
+
+Returns an Array of Dictionaries or Arrays depending on if a header is present.
+
+> TODO: returning of an iterator with each row as an elemant
+
+#### Comma
+
+Like CSV but all entries are strings and are always seperated by comma.
+
+#### Lines
+
+Returns an Array of strings. Each element is a line of the original file content.
