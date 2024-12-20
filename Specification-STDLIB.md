@@ -45,6 +45,10 @@ Returns a Dictionary with the same structure as the data that is read.
 
 Returns an Array of Dictionaries or Arrays depending on if a header is present.
 
+> TODO: it may not be clear if a given first entry of a data set is a header or not.
+> For cases where the first entry can be interpreted both as a regular entry or as a
+> header it would be helpful to specify which is the case.
+
 > TODO: returning of an iterator with each row as an elemant
 
 #### Comma
