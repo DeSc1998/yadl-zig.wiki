@@ -91,8 +91,10 @@ Struct-access = Strct %s"[" Expr %s"]"
 #### Function call
 
 ```abnf
-Call-args = Expr {%s"," Expr}
-Func-call = Expr %s"(" [call-args] %s")"
+Named-call-args = Expr {%s"," Expr}
+Optional-arg = Ident %s"," Expr
+Optional-call-args = Optional-arg {%s"," Optional-arg}
+Func-call = Expr %s"(" [Named-call-args] [Optional-call-args] %s")"
 ```
 
 > TODO: should optional arguments be allowed at any position? If so would that be confusing?
@@ -121,9 +123,9 @@ Body = Expr / Code-block
 Args = Ident {%s"," Ident}
 Optinal-args = Ident %s"=" Expr {%s"," Ident %s"=" Expr}
 Var-args = Ident "..."
-Arguments =  Args [%s"," Optinal-args] [%s"," Var-args]
-Arguments /= Optinal-args [%s"," Var-args]
-Arguments /= Var-args
+Arguments =  Args [%s"," Var-args] [%s"," Optinal-args]
+Arguments /= Var-args [%s"," Optinal-args]
+Arguments /= Optinal-args
 Func = %s"(" [Arguments] %s")" %s"=>" Body
 ```
 
@@ -155,7 +157,9 @@ Condition = %s"(" Expr %s")"
 ### Assignment
 
 ```abnf
-Assignment = Ident %s"=" Expr
+Var-def = Ident %s"=" Expr
+Struct-insert = Struct-access %s"=" Expr
+Assignment = Var-def / Struct-insert
 ```
 
 ### Loops
