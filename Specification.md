@@ -297,3 +297,13 @@ def binaryOpExpression[$: P](idParser: => P[Expression], prec: Int): P[Expressio
 
 All binary operators are left associative with `^` being the only that is right associative.
 
+## Type Conversion
+
+All values have to be cast into another explicitly.
+
+### Numbers
+
+Depending on the implementation numbers may represent either an integer or a floating point.
+In such cases the resulting number of a binary operation should only be an integer if and only if
+both operands integers otherwise the result should always be a floating point number.
+
