@@ -121,11 +121,9 @@ The expression `CODE_BLOCK` will be defined later.
 ```abnf
 Body = Expr / Code-block
 Args = Ident {%s"," Ident}
-Optinal-args = Ident %s"=" Expr {%s"," Ident %s"=" Expr}
 Var-args = Ident "..."
-Arguments =  Args [%s"," Var-args] [%s"," Optinal-args]
-Arguments /= Var-args [%s"," Optinal-args]
-Arguments /= Optinal-args
+Arguments =  Args [%s"," Var-args]
+Arguments /= Var-args
 Func = %s"(" [Arguments] %s")" %s"=>" Body
 ```
 
